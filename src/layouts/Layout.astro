@@ -1,0 +1,42 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { 
+  title = "Let's C Botanics | The ONE - Plant-Based Herbal Mist", 
+  description = "Experience the power of Ancient Roots with modern mist technology. 0 Nicotine, 100% Focus. Ginseng, Luo Han Guo & Mint - Co-developed with Sinomed Medica." 
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    
+    <!-- Performance: Preconnect to external domains if needed -->
+    <!-- <link rel="preconnect" href="https://fonts.googleapis.com" /> -->
+    
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body class="antialiased bg-white text-slate-900">
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  @import "../styles/global.css";
+</style>

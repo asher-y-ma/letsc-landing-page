@@ -1,0 +1,45 @@
+---
+/**
+ * Landing Page - Let's C Botanics
+ * ================================
+ * High-converting landing page for "The ONE" herbal mist device.
+ * 
+ * Page Structure:
+ * 1. Hero - First impression & primary CTA
+ * 2. Problem - Pain points (Coffee, Chemicals, Slump)
+ * 3. Solution - Introducing The ONE with key benefits
+ * 4. Science - Pharmaceutical backing & certifications
+ * 5. Pricing - Bundle offer with urgency
+ * 6. Footer - Legal disclaimer & links
+ */
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Features from '../components/Features.astro';
+import Science from '../components/Science.astro';
+import Pricing from '../components/Pricing.astro';
+import Footer from '../components/Footer.astro';
+
+// Page-specific SEO (optional overrides)
+const pageTitle = "Let's C Botanics | The ONE - Plant-Based Herbal Mist";
+const pageDescription = "Experience the power of Ancient Roots with modern mist technology. 0 Nicotine, 100% Focus. Ginseng, Luo Han Guo & Mint. Co-developed with Sinomed Medica.";
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <main>
+    <!-- Hero Section: First impression -->
+    <Hero />
+    
+    <!-- Features: Problem → Solution -->
+    <Features />
+    
+    <!-- Science: Trust & authority -->
+    <Science />
+    
+    <!-- Pricing: Conversion focused -->
+    <Pricing />
+  </main>
+  
+  <!-- Footer: Legal & links -->
+  <Footer />
+</BaseLayout>

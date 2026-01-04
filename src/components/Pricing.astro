@@ -1,0 +1,225 @@
+---
+// Pricing.astro - High-converting pricing section with bundle offer
+import { siteConfig } from '../config.js';
+
+// Use config for checkout URL and pricing
+const bundleCheckoutUrl = siteConfig.bundleCheckoutUrl;
+const { bundleOriginalPrice, bundleSalePrice, currencySymbol } = siteConfig.pricing;
+
+const bundleFeatures = [
+  { text: "3 Devices Included", subtext: "Energy • Focus • Calm", highlight: true },
+  { text: "Free Express Shipping", subtext: "Arrives in 3-5 business days" },
+  { text: "30-Day Money Back Guarantee", subtext: "No questions asked" },
+  { text: "Premium Gift Box", subtext: "Perfect for gifting" },
+];
+
+const devices = [
+  { name: "Energy", ingredient: "Ginseng", color: "amber", emoji: "⚡" },
+  { name: "Focus", ingredient: "Mint", color: "emerald", emoji: "🎯" },
+  { name: "Calm", ingredient: "Luo Han Guo", color: "sky", emoji: "🌿" },
+];
+---
+
+<section id="pricing" class="relative py-16 sm:py-20 lg:py-28 bg-gradient-to-b from-white via-emerald-50/30 to-white overflow-hidden">
+  <!-- Background Decorations -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-20 -left-20 w-72 h-72 bg-emerald-200/30 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 -right-20 w-80 h-80 bg-amber-100/40 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+      <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold mb-4 animate-pulse">
+        🎁 Limited Time Offer
+      </span>
+      <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+        Start Your <span class="text-emerald-600">Wellness Journey</span>
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-slate-600">
+        Experience all three botanical blends at an exclusive bundle price.
+      </p>
+    </div>
+
+    <!-- Pricing Card -->
+    <div class="max-w-xl mx-auto">
+      <div class="relative">
+        
+        <!-- Best Value Badge -->
+        <div class="absolute -top-5 left-1/2 -translate-x-1/2 z-20">
+          <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-bold shadow-lg shadow-amber-500/30 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            BEST VALUE — SAVE $20
+          </div>
+        </div>
+
+        <!-- Main Card -->
+        <div class="bg-white rounded-3xl shadow-2xl shadow-slate-200/50 border-2 border-emerald-500 overflow-hidden pt-8">
+          
+          <!-- Card Header -->
+          <div class="px-6 sm:px-8 pt-4 pb-6 text-center border-b border-gray-100">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1">
+              The Roots Ritual Bundle
+            </h3>
+            <p class="text-slate-500 text-sm">Ginseng + Mint + Throat Soothing</p>
+            
+            <!-- Price -->
+            <div class="mt-6 flex items-center justify-center gap-3">
+              <span class="text-lg sm:text-xl text-slate-400 line-through font-medium">{currencySymbol}{bundleOriginalPrice.toFixed(2)}</span>
+              <span class="text-4xl sm:text-5xl font-bold text-slate-900">{currencySymbol}{Math.floor(bundleSalePrice)}</span>
+              <span class="text-slate-500">.{(bundleSalePrice % 1).toFixed(2).slice(2)}</span>
+            </div>
+            <p class="mt-2 text-sm text-emerald-600 font-medium">
+              Save 29% with this bundle
+            </p>
+          </div>
+
+          <!-- What's Included -->
+          <div class="px-6 sm:px-8 py-6 bg-slate-50/50">
+            <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-4 text-center">What's Included</p>
+            <div class="grid grid-cols-3 gap-3">
+              {devices.map((device) => (
+                <div class="text-center p-3 bg-white rounded-xl border border-slate-100 shadow-sm">
+                  <div class="text-2xl mb-1">{device.emoji}</div>
+                  <p class="font-bold text-slate-900 text-sm">{device.name}</p>
+                  <p class="text-xs text-slate-500">{device.ingredient}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Features List -->
+          <div class="px-6 sm:px-8 py-6">
+            <ul class="space-y-4">
+              {bundleFeatures.map((feature) => (
+                <li class="flex items-start gap-3">
+                  <div class={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center ${feature.highlight ? 'bg-emerald-500' : 'bg-emerald-100'}`}>
+                    <svg class={`w-4 h-4 ${feature.highlight ? 'text-white' : 'text-emerald-600'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-slate-900 text-sm sm:text-base">{feature.text}</p>
+                    <p class="text-xs sm:text-sm text-slate-500">{feature.subtext}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- CTA Section -->
+          <div class="px-6 sm:px-8 pb-8">
+            <!-- Main CTA Button -->
+            <a 
+              href={bundleCheckoutUrl}
+              id="bundle-cta"
+              class="cta-button group relative block w-full py-4 sm:py-5 px-6 text-center text-lg sm:text-xl font-bold text-white bg-gradient-to-r from-emerald-600 to-emerald-500 rounded-2xl shadow-xl shadow-emerald-500/30 hover:shadow-emerald-500/50 transition-all duration-300 hover:scale-[1.02] overflow-hidden"
+            >
+              <!-- Shimmer Effect -->
+              <div class="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+              
+              <span class="relative flex items-center justify-center gap-2">
+                Get My Bundle Now
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                </svg>
+              </span>
+            </a>
+
+            <script is:inline define:vars={{ bundlePrice: bundleSalePrice }}>
+              document.getElementById('bundle-cta')?.addEventListener('click', () => {
+                if (typeof fbq === 'function') {
+                  fbq('track', 'InitiateCheckout', {
+                    content_name: 'The Roots Ritual Bundle',
+                    content_ids: ['1356'],
+                    content_type: 'product_group',
+                    value: bundlePrice,
+                    currency: 'USD'
+                  });
+                }
+              });
+            </script>
+
+            <!-- Trust Indicators -->
+            <div class="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-500">
+              <span class="flex items-center gap-1">
+                <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path>
+                </svg>
+                Secure Checkout
+              </span>
+              <span class="flex items-center gap-1">
+                <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"></path>
+                </svg>
+                All Major Cards
+              </span>
+              <span class="flex items-center gap-1">
+                <svg class="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+                Risk-Free
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Urgency Strip -->
+        <div class="mt-6 bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-4 sm:p-5 text-center">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4">
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+              <span class="text-white font-semibold text-sm sm:text-base">Limited Stock Available</span>
+            </div>
+            <span class="text-slate-400 hidden sm:inline">•</span>
+            <span class="text-amber-400 text-sm sm:text-base font-medium">🔥 147 bundles sold this week</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Money Back Guarantee Badge -->
+    <div class="mt-10 sm:mt-12 flex justify-center">
+      <div class="inline-flex items-center gap-4 bg-emerald-50 border border-emerald-200 rounded-2xl px-6 py-4">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
+          <svg class="w-8 h-8 sm:w-9 sm:h-9 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base">30-Day Money Back Guarantee</p>
+          <p class="text-slate-600 text-xs sm:text-sm">Not satisfied? Full refund, no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* CTA Button Pulse Animation */
+  .cta-button {
+    animation: cta-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes cta-glow {
+    0%, 100% {
+      box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+      box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.5);
+    }
+  }
+  
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .cta-button {
+      animation: none;
+    }
+  }
+</style>
