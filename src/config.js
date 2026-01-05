@@ -72,7 +72,7 @@ export const siteConfig = {
     energy: 1352,   // The ONE - Energy (Ginseng)
     focus: 1354,    // The ONE - Focus (Mint)
     calm: 1355,     // The ONE - Calm (Luo Han Guo)
-    bundle: 1356,   // The Roots Ritual Bundle
+    bundle: 1639,   // The Roots Ritual Bundle
   },
   
   // ===== PRICING =====
