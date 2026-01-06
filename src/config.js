@@ -113,7 +113,7 @@ export const siteConfig = {
   
   // ===== FACEBOOK PIXEL =====
   // Replace with your actual Facebook Pixel ID
-  facebookPixelId: "1931671377758521",
+  facebookPixelId: "1331661298639411",
   
   // ===== GOOGLE ANALYTICS =====
   // Replace with your actual GA4 Measurement ID (optional)
